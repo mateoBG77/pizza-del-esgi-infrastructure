@@ -1,5 +1,6 @@
 # Reseau public sur deux zones de disponibilite, sans NAT Gateway.
 module "vpc" {
+  #checkov:skip=CKV_TF_1:module du registre officiel Terraform, version exacte figee (6.0.0) ; le CDC impose ce module du registre
   source  = "terraform-aws-modules/vpc/aws"
   version = "6.0.0"
 
