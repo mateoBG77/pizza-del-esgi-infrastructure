@@ -36,7 +36,7 @@
 └── ci_oidc_compte_classique.tf.exemple   OIDC pour un compte AWS classique (non appliqué)
 ```
 
-Le module « pile web » (SG, Launch Template, ALB, target group, listener, ASG, `bootstrap.sh`) vit dans son propre dépôt, [`terraform-aws-pizza-del-esgi`](https://github.com/mateoBG77/terraform-aws-pizza-del-esgi), appelé par tag (`?ref=v1.0.2`).
+Le module « pile web » (SG, Launch Template, ALB, target group, listener, ASG, `bootstrap.sh`) vit dans son propre dépôt, [`terraform-aws-pizza-del-esgi`](https://github.com/mateoBG77/terraform-aws-pizza-del-esgi), appelé par tag (`?ref=v1.0.3`).
 
 ## Prérequis
 
