@@ -53,12 +53,13 @@ Une page web statique (la carte de la pizzeria), servie par nginx sur au moins d
 | Décision | Raison |
 |---|---|
 | Deux dossiers `envs/dev` et `envs/prod`, identiques sauf la clé du backend et les variables | Deux states séparés, visibles dans le code ; une erreur en dev ne touche pas prod |
-| Module « pile web » dans son propre dépôt, appelé par `?ref=<tag>` (aujourd'hui `v1.0.2`) | dev et prod utilisent un code figé ; une évolution du module ne s'applique qu'en changeant le tag |
+| Module « pile web » dans son propre dépôt, appelé par `?ref=<tag>` (aujourd'hui `v1.0.3`) | dev et prod utilisent un code figé ; une évolution du module ne s'applique qu'en changeant le tag |
 | Aucun bloc `provider` dans le module | L'environnement appelant choisit la région et les tags par défaut |
 | ASG avec `health_check_type = "ELB"`, minimum 2 instances sur 2 zones | Une instance dont la page ne répond plus est remplacée ; la perte d'une zone ne coupe pas le site |
 | Nom de l'ASG qui contient la version du Launch Template, `create_before_destroy`, `wait_for_elb_capacity` | Une nouvelle version de `bootstrap.sh` crée un nouvel ASG ; l'ancien n'est détruit qu'une fois les nouvelles instances saines derrière l'ALB : pas de coupure |
 | Subnets publics, instances avec IP publique, aucun port ouvert vers elles depuis Internet | Pas de NAT ; seul le SG de l'ALB peut joindre le SG web |
 | Amorçage court (`bootstrap.sh` : nginx, une lecture du secret, une page) | Le CDC exige un démarrage court ; les instances sont vite déclarées saines par l'ALB |
+| Secret revérifié chaque minute par un timer systemd (`v1.0.3`) | Une instance lancée pendant une coupure du lab (identifiants refusés) passe d'elle-même à « oui » ; la page reflète toujours l'état réel |
 | Secret en Parameter Store, `value_wo` + variable `ephemeral` | Le mot de passe n'apparaît ni dans le code, ni dans le plan, ni dans le state (détails : `SECURITE.md`) |
 | Apply de dev au merge, prod derrière l'environnement protégé `prod` | Rien n'arrive en prod sans relecture humaine du plan |
 
