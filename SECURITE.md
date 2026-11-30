@@ -37,7 +37,7 @@ Résultat du dépôt projet au 30/11/2026 : **0 échec, 6 justifiés** (3 cas, c
 |---|---|---|---|
 | `CKV_AWS_337` : paramètre SSM chiffré par une clé KMS du client (CMK) | `envs/*/secrets.tf` | Justifié | Le SecureString est déjà chiffré par la clé gérée par AWS `aws/ssm`. Une CMK coûte environ 1 $ par mois et sert surtout à partager ou à restreindre une clé entre comptes : rien de tel dans un lab détruit chaque soir |
 | `CKV_TF_1` : source de module figée par un hash de commit | `envs/*/network.tf` | Justifié | Le CDC impose le module VPC du registre officiel ; le registre ne fonctionne qu'avec des versions. La version est figée exactement (`6.0.0`, pas `~> 6.0`) |
-| `CKV_TF_1` (même contrôle) | `envs/*/main.tf` | Justifié | Le module « pile web » de l'équipe est appelé par tag de version (`?ref=v1.0.2`), comme le demande le cours. Un hash serait illisible ; changer de version = changer le tag dans une PR relue |
+| `CKV_TF_1` (même contrôle) | `envs/*/main.tf` | Justifié | Le module « pile web » de l'équipe est appelé par tag de version (`?ref=v1.0.3`), comme le demande le cours. Un hash serait illisible ; changer de version = changer le tag dans une PR relue |
 
 Une justification s'écrit dans le bloc concerné : `#checkov:skip=<ID>:<raison>`.
 
