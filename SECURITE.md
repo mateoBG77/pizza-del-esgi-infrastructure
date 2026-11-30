@@ -37,9 +37,21 @@ Résultat du dépôt projet au 30/11/2026 : **0 échec, 6 justifiés** (3 cas, c
 |---|---|---|---|
 | `CKV_AWS_337` : paramètre SSM chiffré par une clé KMS du client (CMK) | `envs/*/secrets.tf` | Justifié | Le SecureString est déjà chiffré par la clé gérée par AWS `aws/ssm`. Une CMK coûte environ 1 $ par mois et sert surtout à partager ou à restreindre une clé entre comptes : rien de tel dans un lab détruit chaque soir |
 | `CKV_TF_1` : source de module figée par un hash de commit | `envs/*/network.tf` | Justifié | Le CDC impose le module VPC du registre officiel ; le registre ne fonctionne qu'avec des versions. La version est figée exactement (`6.0.0`, pas `~> 6.0`) |
-| `CKV_TF_1` (même contrôle) | `envs/*/web.tf` | Justifié | Le module « pile web » de l'équipe est appelé par tag de version (`?ref=v1.0.0`), comme le demande le cours. Un hash serait illisible ; changer de version = changer le tag dans une PR relue |
+| `CKV_TF_1` (même contrôle) | `envs/*/main.tf` | Justifié | Le module « pile web » de l'équipe est appelé par tag de version (`?ref=v1.0.2`), comme le demande le cours. Un hash serait illisible ; changer de version = changer le tag dans une PR relue |
 
-Une justification s'écrit dans le bloc concerné : `#checkov:skip=<ID>:<raison>`. Le module « pile web » est scanné de la même façon dans son propre dépôt.
+Une justification s'écrit dans le bloc concerné : `#checkov:skip=<ID>:<raison>`.
+
+**Dépôt du module « pile web »** (`main.tf`) : **0 échec, 9 justifiés**.
+
+| Contrôle | Ressource | Raison |
+|---|---|---|
+| `CKV_AWS_260` : port 80 ouvert à 0.0.0.0/0 | SG de l'ALB | L'ALB public est la seule porte d'entrée du site ; les instances ne sont joignables que depuis le SG de l'ALB |
+| `CKV_AWS_260` | SG web | Faux positif : la source est le SG de l'ALB (`referenced_security_group_id`), pas Internet |
+| `CKV_AWS_150` : protection contre la suppression | ALB | Le lab est détruit chaque soir par `terraform destroy`, que la protection bloquerait |
+| `CKV_AWS_91` : logs d'accès | ALB | Demande un bucket S3 en plus, hors périmètre d'une page statique |
+| `CKV_AWS_2`, `CKV_AWS_103`, `CKV2_AWS_20` : HTTPS, TLS 1.2, redirection | listener, ALB | Pas de domaine ni de certificat valide dans le lab (section 6) |
+| `CKV2_AWS_28` : WAF | ALB | Payant, hors budget du lab pour une page sans données |
+| `CKV_AWS_378` : HTTP vers les cibles | target group | Trafic interne au VPC, aucun certificat sur les instances |
 
 ## 4. Politique IAM idéale
 
