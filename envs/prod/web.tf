@@ -23,6 +23,7 @@ data "aws_ami" "debian" {
 }
 
 module "web" {
+  #checkov:skip=CKV_TF_1:module de l equipe appele par tag de version (v1.0.0), comme le demande le cours ; changer de version = changer le tag dans une PR relue
   source = "git::https://github.com/mateoBG77/terraform-aws-pizza-del-esgi.git?ref=v1.0.0"
 
   environment           = var.environment
