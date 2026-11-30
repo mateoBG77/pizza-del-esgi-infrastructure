@@ -40,5 +40,5 @@ variable "db_password" {
 variable "instance_type" {
   description = "Type des instances web"
   type        = string
-  default     = "t3.micro"
+  default     = "t3.small"
 }
