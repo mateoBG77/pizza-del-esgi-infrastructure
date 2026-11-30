@@ -59,7 +59,7 @@ Une page web statique (la carte de la pizzeria), servie par nginx sur au moins d
 | Nom de l'ASG qui contient la version du Launch Template, `create_before_destroy`, `wait_for_elb_capacity` | Une nouvelle version de `bootstrap.sh` crée un nouvel ASG ; l'ancien n'est détruit qu'une fois les nouvelles instances saines derrière l'ALB : pas de coupure |
 | Subnets publics, instances avec IP publique, aucun port ouvert vers elles depuis Internet | Pas de NAT ; seul le SG de l'ALB peut joindre le SG web |
 | Amorçage court (`bootstrap.sh` : nginx, une lecture du secret, une page) | Le CDC exige un démarrage court ; les instances sont vite déclarées saines par l'ALB |
-| Secret revérifié chaque minute par un timer systemd (`v1.0.3`) | Une instance lancée pendant une coupure du lab (identifiants refusés) passe d'elle-même à « oui » ; la page reflète toujours l'état réel |
+| Secret revérifié chaque minute par un timer systemd (`v1.0.3`) | Une instance lancée pendant une coupure du lab (identifiants refusés) passe d'elle-même à « oui » ; la page reflète toujours l'état réel. Pourquoi une minute : un seul appel `ssm:GetParameter` par instance (120 par heure et par environnement, très loin de la limite de 40 par seconde, non facturé), une ou deux secondes de calcul, un journal qui ne grossit qu'en cas d'échec ; la page est juste moins d'une minute après le retour du lab (première vérification 30 s après le démarrage) |
 | Secret en Parameter Store, `value_wo` + variable `ephemeral` | Le mot de passe n'apparaît ni dans le code, ni dans le plan, ni dans le state (détails : `SECURITE.md`) |
 | Apply de dev au merge, prod derrière l'environnement protégé `prod` | Rien n'arrive en prod sans relecture humaine du plan |
 
