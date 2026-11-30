@@ -95,3 +95,17 @@ jobs:
         run: |
           echo "::error::fmt ou plan en échec sur ${{ matrix.env }} (voir le commentaire de la PR)"
           exit 1
+
+  checkov:
+    name: checkov
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Scan de securite (checkov)
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: .
+          framework: terraform,github_actions
+          quiet: true
+          compact: true
