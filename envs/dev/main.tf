@@ -15,7 +15,7 @@ data "aws_ami" "debian" {
 
 module "web" {
   #checkov:skip=CKV_TF_1:Version du module fixée par un tag ; les mises à jour passent par une PR relue.
-  source = "git::https://github.com/mateoBG77/terraform-aws-pizza-del-esgi.git?ref=v1.0.3"
+  source = "git::https://github.com/mateoBG77/terraform-aws-pizza-del-esgi.git?ref=v1.0.4"
 
   environment           = var.environment
   secret_parameter_name = aws_ssm_parameter.db_password.name
